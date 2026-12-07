@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yourt — соседские центры BI Group</title>
+<meta name="description" content="Все соседские центры Yourt в Астане, Алматы и Атырау: адреса, 2ГИС, WhatsApp. Запись на занятия, бронь пространств и цены.">
+<meta property="og:title" content="Yourt — соседские центры BI Group">
+<meta property="og:description" content="Найдите свой Yourt по ЖК: адрес, маршрут в 2ГИС и WhatsApp для записи и брони.">
+<meta property="og:image" content="logo.png">
+<meta name="theme-color" content="#E4502A">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#E4502A;--acc-d:#C23F1C;--brand:#F36648;--bi:#253887;--bg:#FFF6F1;--card:#fff;--ink:#1F1A17;--mut:#6E625B;--line:#F0E2DA;--soft:#FDEBE3}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Geologica,system-ui,-apple-system,sans-serif}
+a{color:inherit}
+.wrap{max-width:520px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom))}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{height:56px;width:auto;display:block}
+.lang{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;font:600 13px Geologica,sans-serif;color:var(--mut);padding:8px 12px;min-height:36px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+h1{font-size:22px;line-height:1.2;margin:14px 0 4px;font-weight:600}
+.lead{margin:0;color:var(--mut);font-size:15px}
+.lead b{color:var(--ink);font-weight:600}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);margin:14px -14px 0;padding:10px 14px 8px;border-bottom:1px solid transparent}
+.bar.stuck{border-bottom-color:var(--line)}
+.search{position:relative}
+.search input{width:100%;height:50px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:16px Geologica,sans-serif;color:var(--ink);padding:0 44px 0 44px;outline:none}
+.search input:focus{border-color:var(--acc)}
+.search .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mut)}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.search .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:transparent;font-size:22px;color:var(--mut);display:none;cursor:pointer}
+.search.has .clr{display:block}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.tab{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:600 14px Geologica,sans-serif;color:var(--ink);cursor:pointer;padding:4px}
+.tab small{display:block;font-weight:400;font-size:11px;color:var(--mut)}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tab[aria-selected=true] small{color:#FFE3D8}
+.hint{font-size:13px;color:var(--mut);margin:10px 2px 0}
+.list{display:grid;gap:12px;margin-top:12px}
+.c{background:var(--card);border-radius:18px;padding:16px;border:1px solid var(--line)}
+.c .city{font-size:12px;color:var(--acc-d);font-weight:600;margin-bottom:2px}
+.c h2{margin:0;font-size:19px;line-height:1.2;font-weight:600}
+.c h2 span{color:var(--brand)}
+.zk{margin:6px 0 0;font-size:14px;color:var(--ink)}
+.zk em{font-style:normal;color:var(--mut)}
+.addr{margin:6px 0 0;font-size:14px;color:var(--mut);display:flex;gap:6px;align-items:flex-start}
+.addr svg{flex:none;margin-top:2px}
+.acts{display:grid;gap:8px;margin-top:12px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;text-decoration:none;font-weight:600;font-size:16px;padding:8px 12px;text-align:center;line-height:1.15}
+.btn small{display:block;font-weight:400;font-size:12px;opacity:.9}
+.wa{background:var(--acc);color:#fff}
+.wa:active{background:var(--acc-d)}
+.gis{background:#fff;color:var(--acc-d);border:1.5px solid var(--acc)}
+.gis:active{background:var(--soft)}
+.btn svg{flex:none}
+mark{background:#FFE08A;color:inherit;border-radius:3px;padding:0 1px}
+.empty{background:#fff;border:1.5px dashed var(--line);border-radius:18px;padding:18px;text-align:center;color:var(--mut)}
+.empty b{color:var(--ink)}
+.foot{margin-top:22px;text-align:center;font-size:13px;color:var(--mut)}
+.soc{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.soc a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;font-size:14px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--bi);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.c{animation:in .2s ease both}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <img class="logo" src="logo.png" alt="yourt. by BI Group" width="117" height="56">
+    <div class="lang" role="group" aria-label="Тіл / Язык">
+      <button type="button" data-lang="kk" aria-pressed="false">Қаз</button>
+      <button type="button" data-lang="ru" aria-pressed="true">Рус</button>
+    </div>
+  </header>
+  <h1 data-t="title"></h1>
+  <p class="lead" data-t="lead"></p>
+
+  <div class="bar" id="bar">
+    <div class="search" id="sbox">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search">
+      <button class="clr" id="clr" type="button" aria-label="Очистить">×</button>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+  </div>
+  <p class="hint" id="hint"></p>
+  <main class="list" id="list" aria-live="polite"></main>
+
+  <footer class="foot">
+    <div class="soc">
+      <a href="https://www.instagram.com/yourt.kz/" data-goal="instagram">Instagram @yourt.kz</a>
+      <a href="https://www.threads.net/@yourt.kz" data-goal="threads">Threads</a>
+    </div>
+    <div data-t="foot"></div>
+  </footer>
+</div>
+
+<script>
+{
+/* ===== Настройки ===== */
+const YM_ID = null; // номер счётчика Яндекс Метрики, например 12345678
+
+/* ===== Тексты ===== */
+const T={
+ ru:{title:'Соседские центры BI Group',lead:'Ежедневно <b>09:00–21:00</b>. Запись на занятия, бронь пространств и цены — в WhatsApp своего Yourt.',
+  ph:'Ваш ЖК, улица или название Yourt',hint:'Не знаете, какой Yourt ваш? Начните вводить название своего ЖК.',
+  centers:n=>n+' '+(n===1?'центр':n<5?'центра':'центров'),zk:'ЖК',wa:'Написать в WhatsApp',waSub:'запись · бронь · цены',gis:'Маршрут в 2ГИС',
+  empty:'<b>Не нашли такой ЖК.</b><br>Проверьте название или выберите город — менеджер ближайшего Yourt подскажет.',found:n=>'Найдено: '+n,
+  msg:(n,src)=>'Здравствуйте! Хочу узнать про Yourt '+n+': запись, бронь, цены.'+(src?' (пишу из '+src+')':''),
+  foot:'yourt. — сеть соседских центров BI Group',clr:'Очистить'},
+ kk:{title:'BI Group көршілік орталықтары',lead:'Күн сайын <b>09:00–21:00</b>. Сабаққа жазылу, кеңістікті брондау және бағалар — өз Yourt-ыңыздың WhatsApp-ы арқылы.',
+  ph:'ТҮК, көше немесе Yourt атауы',hint:'Қай Yourt сіздікі екенін білмейсіз бе? ТҮК атауын жаза бастаңыз.',
+  centers:n=>n+' орталық',zk:'ТҮК',wa:'WhatsApp-қа жазу',waSub:'жазылу · брондау · баға',gis:'2ГИС-те маршрут',
+  empty:'<b>Мұндай ТҮК табылмады.</b><br>Атауын тексеріңіз немесе қаланы таңдаңыз — жақын Yourt менеджері көмектеседі.',found:n=>'Табылды: '+n,
+  msg:(n,src)=>'Сәлеметсіз бе! Yourt '+n+' туралы білгім келеді: жазылу, брондау, бағалар.'+(src?' ('+src+' арқылы)':''),
+  foot:'yourt. — BI Group көршілік орталықтарының желісі',clr:'Тазалау'}
+};
+
+/* ===== Центры ===== */
+const D=[
+ {id:'astana',city:'Астана',gis:'astana',list:[
+  {n:'Nexpo Trend',al:'некспо тренд',a:'ул. Турара Рыскулова, 9А',p:'77715253952',g:'70000001097343268',zk:['Nexpo City','Nexpo Union','Expo Boulevard','Promenade EXPO','Only Sun','Only Moon','Мәңгілік'],zal:'некспо сити юнион экспо бульвар променад онли сан мун мангилик'},
+  {n:'Nexpo Classic',al:'некспо классик',a:'ул. Турара Рыскулова, 1Б',p:'77767773303',g:'70000001095170419',zk:['Nexpo Classic','Nexpo Classic Style'],zal:'некспо классик стайл'},
+  {n:'MOD Style',al:'мод стайл',a:'ул. Турара Рыскулова, 18/1',p:'77084917146',g:'70000001117590054',zk:['Mod Style'],zal:'мод стайл'},
+  {n:'Qasteev',al:'кастеев qasteev kasteev',a:'ул. Бухар жырау, 20',p:'77004997547',g:'70000001115510421',zk:['Ботанический','Дом на Ботаническом','Garden View','Park Avenue','Aitys','Panorama Park','Arena City'],zal:'ботаника гарден вью парк авеню айтыс панорама парк арена сити'},
+  {n:'Emotions',al:'эмоушнс эмоции',a:'ул. Бухар жырау, 33/1',p:'77001752553',g:'70000001097343284',zk:['Capital Park (Emotions, Light, Flowers)','Арнау','Adal','Камал'],zal:'капитал парк эмоушнс лайт флауэрс arnau адал kamal'},
+  {n:'Grand Turan',al:'гранд туран',a:'пр. Туран, 43/6',p:'77718262519',g:'70000001096869002',zk:['Grand Turan (Comfort, Business, Avenue)','Turan Life','Onai','Nova City на Туране'],zal:'гранд туран комфорт бизнес авеню туран лайф онай нова сити'},
+  {n:'Flagman',al:'флагман',a:'ул. Шыганак, 1',p:'77712250012',g:'70000001083351539',zk:['Flagman','Симфония'],zal:'флагман symphony simfonia'},
+  {n:'Arena Garden',al:'арена гарден',a:'ул. Толе би, 28/1',p:'77715256309',g:'70000001097343252',zk:['Arena Garden','Sezim Qala','Сердце Столицы'],zal:'арена гарден сезим кала сердце столицы'},
+  {n:'Aurora',al:'аврора аурора',a:'ул. Е-899, 3',p:'77715254331',g:'70000001097343335',zk:['Greenline: Ару Кала, Viva, Vita, Terra, Silva, Atmosfera, Freedom, Aqua Business, Зелёный квартал'],zal:'гринлайн ару кала вива вита терра сильва атмосфера фридом аква бизнес зеленый квартал aru kala'},
+  {n:'Flora',al:'флора',a:'ул. Е-900, 6',p:'77715253073',g:'70000001097343289',zk:['BI City Seoul','BI City Tokyo','Greenline: Asyl Mura, Headliner, Headliner Exclusive, Aura, Astra'],zal:'би сити сеул токио гринлайн асыл мура хедлайнер эксклюзив аура астра'}]},
+ {id:'almaty',city:'Алматы',gis:'almaty',list:[
+  {n:'Verdi',al:'верди',a:'ул. Егизбаева, 9/1, блок 11',p:'77717371661',g:'70000001100171479',zk:['Verdi'],zal:'верди'},
+  {n:'Arena City Park',al:'арена сити парк',a:'мкр. Гажайып, 5/2, блок 6',p:'77770788408',g:'70000001100171417',zk:['Arena City Park'],zal:'арена сити парк гажайып'},
+  {n:'Dream City Family',al:'дрим сити фэмили',a:'мкр. Кайрат, 135/25, блок 5',p:'77717997399',g:'70000001117416592',zk:['Dream City'],zal:'дрим сити кайрат'}]},
+ {id:'atyrau',city:'Атырау',gis:'atyrau',list:[
+  {n:'Altyn Zaman',al:'алтын заман',a:'пр. Исатая Тайманова, 42А',p:'77715252461',g:'70000001101391928',zk:['Altyn Zaman'],zal:'алтын заман'},
+  {n:'Batysmura',al:'батысмура батыс мура',a:'пр. Абулхайр-хана, 69А, блок 5',p:'77715251985',g:'70000001101392006',zk:['Batysmura Business'],zal:'батысмура бизнес'}]}
+];
+
+/* ===== Утилиты ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const norm=s=>String(s).toLowerCase().replace(/ё/g,'е').replace(/[ңғқүұіәөһ]/g,c=>({'ң':'н','ғ':'г','қ':'к','ү':'у','ұ':'у','і':'и','ә':'а','ө':'о','һ':'х'}[c])).replace(/[^a-zа-я0-9]+/g,' ').trim();
+const params=new URLSearchParams(location.search);
+const srcMap={instagram:'Instagram',ig:'Instagram',threads:'Threads',qr:'QR',lift:'QR в лифте',whatsapp:'WhatsApp',telegram:'Telegram',bigapp:'BIG App'};
+const src=srcMap[(params.get('utm_source')||params.get('src')||'').toLowerCase()]||'';
+let lang=(()=>{try{const v=localStorage.getItem('yourt-lang');if(v)return v}catch(e){} return (navigator.language||'').toLowerCase().startsWith('kk')?'kk':'ru'})();
+let city=(()=>{const h=location.hash.slice(1);if(D.some(c=>c.id===h))return h;try{const v=localStorage.getItem('yourt-city');if(D.some(c=>c.id===v))return v}catch(e){} return 'astana'})();
+
+function goal(name,p){try{if(YM_ID&&window.ym)ym(YM_ID,'reachGoal',name,p)}catch(e){} try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:name},p||{}))}catch(e){}}
+
+const pin='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const waI='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
+const mapI='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>';
+const fmtPhone=p=>'+'+p[0]+' '+p.slice(1,4)+' '+p.slice(4,7)+' '+p.slice(7,9)+' '+p.slice(9);
+
+function hl(text,q){const t=esc(text);if(!q)return t;
+  const words=q.split(' ').filter(w=>w.length>1);if(!words.length)return t;
+  const nt=norm(text);let ranges=[];
+  words.forEach(w=>{let i=nt.indexOf(w);if(i>=0)ranges.push([i,i+w.length])});
+  if(!ranges.length||nt.length!==text.length)return t;
+  ranges.sort((a,b)=>a[0]-b[0]);let out='',pos=0;
+  ranges.forEach(([s,e])=>{if(s<pos)return;out+=esc(text.slice(pos,s))+'<mark>'+esc(text.slice(s,e))+'</mark>';pos=e});
+  return out+esc(text.slice(pos));}
+
+function card(c,cty,showCity,q){
+  const L=T[lang];
+  const wa='https://wa.me/'+c.p+'?text='+encodeURIComponent(L.msg(c.n,src));
+  const gis='https://2gis.kz/'+cty.gis+'/firm/'+c.g;
+  return `<article class="c">${showCity?`<div class="city">${esc(cty.city)}</div>`:''}
+  <h2><span>yourt.</span> ${hl(c.n,q)}</h2>
+  <p class="zk"><em>${L.zk}:</em> ${c.zk.map(z=>hl(z,q)).join(', ')}</p>
+  <p class="addr">${pin}<span>${hl(c.a,q)}</span></p>
+  <div class="acts">
+    <a class="btn wa" href="${wa}" target="_blank" rel="noopener" data-goal="whatsapp" data-center="${esc(c.n)}" data-city="${cty.id}">${waI}<span>${L.wa}<small>${fmtPhone(c.p)} · ${L.waSub}</small></span></a>
+    <a class="btn gis" href="${gis}" target="_blank" rel="noopener" data-goal="2gis" data-center="${esc(c.n)}" data-city="${cty.id}">${mapI}<span>${L.gis}</span></a>
+  </div></article>`;
+}
+
+function render(){
+  const L=T[lang];document.documentElement.lang=lang==='kk'?'kk':'ru';
+  document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=L[e.dataset.t]});
+  $('#q').placeholder=L.ph;$('#clr').setAttribute('aria-label',L.clr);
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  const q=norm($('#q').value);
+  $('#sbox').classList.toggle('has',!!$('#q').value);
+  $('#tabs').innerHTML=D.map(c=>`<button class="tab" role="tab" data-id="${c.id}" aria-selected="${!q&&c.id===city}">${esc(c.city)}<small>${L.centers(c.list.length)}</small></button>`).join('');
+  let html='';
+  if(q){
+    const words=q.split(' ');
+    const hits=D.flatMap(cty=>cty.list.filter(c=>{const hay=norm([c.n,c.al,c.a,c.zk.join(' '),c.zal,cty.city].join(' '));return words.every(w=>hay.includes(w))}).map(c=>card(c,cty,true,q)));
+    $('#hint').textContent=hits.length?L.found(hits.length):'';
+    html=hits.length?hits.join(''):`<div class="empty">${L.empty}</div>`;
+  }else{
+    $('#hint').textContent=L.hint;
+    const cty=D.find(c=>c.id===city);html=cty.list.map(c=>card(c,cty,false,'')).join('');
+  }
+  $('#list').innerHTML=html;
+}
+
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;city=b.dataset.id;$('#q').value='';
+  try{history.replaceState(null,'','#'+city)}catch(_){location.hash=city}
+  try{localStorage.setItem('yourt-city',city)}catch(_){}
+  goal('city',{city});render();window.scrollTo({top:$('#bar').offsetTop,behavior:'smooth'});});
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.lang;try{localStorage.setItem('yourt-lang',lang)}catch(_){} goal('lang',{lang});render();});
+let st;$('#q').addEventListener('input',()=>{render();clearTimeout(st);st=setTimeout(()=>{const v=$('#q').value.trim();if(v.length>2)goal('search',{query:v})},1200)});
+$('#clr').addEventListener('click',()=>{$('#q').value='';render();$('#q').focus()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-goal]');if(!a||a.classList.contains('tab'))return;goal(a.dataset.goal,{center:a.dataset.center||'',city:a.dataset.city||'',lang,src})});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(D.some(c=>c.id===h)){city=h;render()}});
+const bar=$('#bar');new IntersectionObserver(([en])=>bar.classList.toggle('stuck',en.intersectionRatio<1),{threshold:[1],rootMargin:'-1px 0px 0px 0px'}).observe(bar);
+
+if(YM_ID){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
+  ym(YM_ID,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});}
+render();
+}
+</script>
+</body>
+</html>
